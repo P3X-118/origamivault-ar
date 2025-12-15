@@ -18,11 +18,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Setting up OrigamiVault
 
-This is an [Ansible](https://www.ansible.com/) role which installs [OrigamiVault](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [OrigamiVault](https://github.com/origamivault/origamivault) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-OrigamiVault allows you to interact with [OrigamiVault](https://radicle.xyz/), a peer-to-peer code collaboration and publishing stack, directly from your web browser. The role is configured to use [`serve`](https://www.npmjs.com/package/serve) to serve it as a single page application, as the package is simple and stable, and does not require any additional privileges either.
+OrigamiVault is a web application encrypting or splitting secrets for printing them as QR codes on sheets of paper for later recovery with JavaScript. The application can also work offline on a web browser.
 
-See the project's [documentation](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/README.md) to learn what OrigamiVault does and why it might be useful to you.
+See the project's [documentation](https://github.com/origamivault/origamivault/blob/main/README.md) to learn what OrigamiVault does and why it might be useful to you.
 
 ## Adjusting the playbook configuration
 
