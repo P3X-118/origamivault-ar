@@ -1,0 +1,14 @@
+{
+  "nodes": {
+    "fallbackPublicExplorer": {{ radicle_explorer_config_nodes_fallbackpublicexplorer | to_json }},
+    "requiredApiVersion": {{ radicle_explorer_config_nodes_requiredapiversion | to_json }},
+    "defaultHttpdPort": {{ radicle_explorer_config_nodes_defaulthttpdport | to_json }},
+    "defaultHttpdScheme": {{ radicle_explorer_scheme | to_json }}
+  },
+  "source": {
+    "commitsPerPage": {{ radicle_explorer_config_source_commitsperpage | to_json }}
+  },
+  "supportWebsite": {{ radicle_explorer_config_supportwebsite | to_json }},
+  "deploymentId": {{ radicle_explorer_config_deploymentid | to_json }},
+  "preferredSeeds": {{ radicle_explorer_config_preferredseeds | to_json }}
+}

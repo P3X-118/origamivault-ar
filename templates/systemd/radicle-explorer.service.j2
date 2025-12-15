@@ -1,0 +1,58 @@
+{#
+SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+SPDX-FileCopyrightText: 2024 Nikita Chernyi
+SPDX-FileCopyrightText: 2025 Suguru Hirahara
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+#}
+
+[Unit]
+Description=Radicle Explorer ({{ radicle_explorer_identifier }})
+{% for service in radicle_explorer_systemd_required_services_list %}
+Requires={{ service }}
+After={{ service }}
+{% endfor %}
+{% for service in radicle_explorer_systemd_wanted_services_list %}
+Wants={{ service }}
+{% endfor %}
+DefaultDependencies=no
+
+[Service]
+Type=simple
+Environment="HOME={{ devture_systemd_docker_base_systemd_unit_home_path }}"
+ExecStartPre=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} stop -t {{ devture_systemd_docker_base_container_stop_grace_time_seconds }} {{ radicle_explorer_identifier }} 2>/dev/null || true'
+ExecStartPre=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} rm {{ radicle_explorer_identifier }} 2>/dev/null || true'
+
+ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
+      --rm \
+      --name={{ radicle_explorer_identifier }} \
+      --log-driver=none \
+      --user={{ radicle_explorer_uid }}:{{ radicle_explorer_gid }} \
+      --cap-drop=ALL \
+      --read-only \
+      --network={{ radicle_explorer_container_network }} \
+      {% if radicle_explorer_container_http_host_bind_port %}
+      -p {{ radicle_explorer_container_http_host_bind_port }}:{{ radicle_explorer_container_http_port }} \
+      {% endif %}
+      --env-file={{ radicle_explorer_base_path }}/env \
+      --label-file={{ radicle_explorer_base_path }}/labels \
+      {% for arg in radicle_explorer_container_extra_arguments %}
+      {{ arg }} \
+      {% endfor %}
+      {{ radicle_explorer_container_image_self_build_name }}
+
+{% for network in radicle_explorer_container_additional_networks %}
+ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} {{ radicle_explorer_identifier }}
+{% endfor %}
+
+ExecStart={{ devture_systemd_docker_base_host_command_docker }} start --attach {{ radicle_explorer_identifier }}
+
+ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} stop -t {{ devture_systemd_docker_base_container_stop_grace_time_seconds }} {{ radicle_explorer_identifier }} 2>/dev/null || true'
+ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} rm {{ radicle_explorer_identifier }} 2>/dev/null || true'
+
+Restart=always
+RestartSec=30
+SyslogIdentifier={{ radicle_explorer_identifier }}
+
+[Install]
+WantedBy=multi-user.target

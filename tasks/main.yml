@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Perform Radicle Explorer installation tasks
+  when: radicle_explorer_enabled | bool
+  tags:
+    - setup-all
+    - setup-radicle-explorer
+    - install-all
+    - install-radicle-explorer
+  block:
+    - name: Validate Radicle Explorer configuration
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
+    - name: Install Radicle Explorer
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
+
+- name: Perform Radicle Explorer uninstallation tasks
+  when: not radicle_explorer_enabled | bool
+  tags:
+    - setup-all
+    - setup-radicle-explorer
+  block:
+    - name: Uninstall Radicle Explorer
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"

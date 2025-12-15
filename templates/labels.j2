@@ -1,0 +1,59 @@
+{#
+SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+SPDX-FileCopyrightText: 2025 Suguru Hirahara
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+#}
+
+{% if radicle_explorer_container_labels_traefik_enabled %}
+traefik.enable=true
+
+{% if radicle_explorer_container_labels_traefik_docker_network %}
+traefik.docker.network={{ radicle_explorer_container_labels_traefik_docker_network }}
+{% endif %}
+
+{% set middlewares = [] %}
+
+{% if radicle_explorer_container_labels_traefik_path_prefix != '/' %}
+traefik.http.middlewares.{{ radicle_explorer_identifier }}-slashless-redirect.redirectregex.regex=^({{ radicle_explorer_container_labels_traefik_path_prefix | quote }})$
+traefik.http.middlewares.{{ radicle_explorer_identifier }}-slashless-redirect.redirectregex.replacement=${1}/
+{% set middlewares = middlewares + [radicle_explorer_identifier + '-slashless-redirect'] %}
+{% endif %}
+
+{% if radicle_explorer_container_labels_traefik_path_prefix != '/' %}
+traefik.http.middlewares.{{ radicle_explorer_identifier }}-strip-prefix.stripprefix.prefixes={{ radicle_explorer_container_labels_traefik_path_prefix }}
+{% set middlewares = middlewares + [radicle_explorer_identifier + '-strip-prefix'] %}
+{% endif %}
+
+{% if radicle_explorer_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
+{% for name, value in radicle_explorer_container_labels_traefik_additional_request_headers.items() %}
+traefik.http.middlewares.{{ radicle_explorer_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [radicle_explorer_identifier + '-add-request-headers'] %}
+{% endif %}
+
+{% if radicle_explorer_container_labels_traefik_additional_response_headers.keys() | length > 0 %}
+{% for name, value in radicle_explorer_container_labels_traefik_additional_response_headers.items() %}
+traefik.http.middlewares.{{ radicle_explorer_identifier }}-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [radicle_explorer_identifier + '-add-response-headers'] %}
+{% endif %}
+
+traefik.http.routers.{{ radicle_explorer_identifier }}.rule={{ radicle_explorer_container_labels_traefik_rule }}
+{% if radicle_explorer_container_labels_traefik_priority | int > 0 %}
+traefik.http.routers.{{ radicle_explorer_identifier }}.priority={{ radicle_explorer_container_labels_traefik_priority }}
+{% endif %}
+traefik.http.routers.{{ radicle_explorer_identifier }}.service={{ radicle_explorer_identifier }}
+{% if middlewares | length > 0 %}
+traefik.http.routers.{{ radicle_explorer_identifier }}.middlewares={{ middlewares | join(',') }}
+{% endif %}
+traefik.http.routers.{{ radicle_explorer_identifier }}.entrypoints={{ radicle_explorer_container_labels_traefik_entrypoints }}
+traefik.http.routers.{{ radicle_explorer_identifier }}.tls={{ radicle_explorer_container_labels_traefik_tls | to_json }}
+{% if radicle_explorer_container_labels_traefik_tls %}
+traefik.http.routers.{{ radicle_explorer_identifier }}.tls.certResolver={{ radicle_explorer_container_labels_traefik_tls_certResolver }}
+{% endif %}
+
+traefik.http.services.{{ radicle_explorer_identifier }}.loadbalancer.server.port={{ radicle_explorer_container_http_port }}
+{% endif %}
+
+{{ radicle_explorer_container_labels_additional_labels }}

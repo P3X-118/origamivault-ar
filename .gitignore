@@ -1,0 +1,4 @@
+.ansible
+
+/templates/public/*
+!/templates/public/.gitkeep

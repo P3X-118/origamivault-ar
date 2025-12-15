@@ -1,0 +1,103 @@
+# SPDX-FileCopyrightText: 2023 - 2025 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Ensure Radicle Explorer path exists
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0750"
+    owner: "{{ radicle_explorer_uid }}"
+    group: "{{ radicle_explorer_gid }}"
+  with_items:
+    - "{{ radicle_explorer_base_path }}"
+
+- name: Ensure Radicle Explorer support files installed
+  ansible.builtin.template:
+    src: "{{ role_path }}/templates/{{ item }}.j2"
+    dest: "{{ radicle_explorer_base_path }}/{{ item }}"
+    mode: "0640"
+    owner: "{{ radicle_explorer_uid }}"
+    group: "{{ radicle_explorer_gid }}"
+  with_items:
+    - env
+    - labels
+
+- name: Ensure Radicle Explorer repository is present on self-build
+  ansible.builtin.git:
+    repo: "{{ radicle_explorer_container_image_self_build_repo }}"
+    version: "{{ radicle_explorer_container_image_self_build_repo_version }}"
+    dest: "{{ radicle_explorer_container_image_self_build_src_files_path }}"
+    force: "yes"
+  register: radicle_explorer_git_pull_results
+
+- name: Ensure Radicle Explorer files for building container image installed
+  ansible.builtin.template:
+    src: "{{ role_path }}/templates/{{ item }}.j2"
+    dest: "{{ radicle_explorer_container_image_self_build_src_files_path }}/{{ item }}"
+    mode: "0640"
+    owner: "{{ radicle_explorer_uid }}"
+    group: "{{ radicle_explorer_gid }}"
+  with_items:
+    - .dockerignore
+    - Dockerfile
+  register: radicle_explorer_installation_dockerfile_results
+
+- name: Ensure Radicle Explorer static resources in public/ installed
+  ansible.builtin.copy:
+    src: "{{ role_path }}/templates/public"
+    dest: "{{ radicle_explorer_container_image_self_build_src_files_path }}"
+    mode: "0644"
+    owner: root
+    group: root
+    force: true
+  register: radicle_explorer_installation_public_results
+
+- name: Ensure Radicle Explorer configuration file installed
+  ansible.builtin.copy:
+    content: "{{ radicle_explorer_configuration | to_nice_json }}"
+    dest: "{{ radicle_explorer_container_image_self_build_src_files_path }}/config/local.json"
+    mode: "0640"
+    owner: "{{ radicle_explorer_uid }}"
+    group: "{{ radicle_explorer_gid }}"
+  register: radicle_explorer_installation_config_results
+
+- name: Ensure Radicle Explorer container image is built
+  community.docker.docker_image:
+    name: "{{ radicle_explorer_container_image_self_build_name }}"
+    source: build
+    force_source: "{{ (radicle_explorer_git_pull_results.changed or radicle_explorer_installation_dockerfile_results.changed or radicle_explorer_installation_public_results.changed or radicle_explorer_installation_config_results.changed) if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
+    force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else (radicle_explorer_git_pull_results.changed or radicle_explorer_installation_dockerfile_results.changed or radicle_explorer_installation_public_results or radicle_explorer_installation_config_results.changed) }}"
+    build:
+      dockerfile: Dockerfile
+      path: "{{ radicle_explorer_container_image_self_build_src_files_path }}"
+      pull: true
+      args:
+
+- name: Ensure Radicle Explorer container network is created via community.docker.docker_network
+  when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
+  community.docker.docker_network:
+    enable_ipv6: "{{ devture_systemd_docker_base_ipv6_enabled }}"
+    name: "{{ radicle_explorer_container_network }}"
+    driver: bridge
+    driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
+
+- name: Ensure Radicle Explorer container network is created via ansible.builtin.command
+  when: devture_systemd_docker_base_container_network_creation_method == 'command'
+  ansible.builtin.command:
+    cmd: >-
+      {{ devture_systemd_docker_base_host_command_docker }} network create
+      {% if devture_systemd_docker_base_ipv6_enabled %}--ipv6{% endif %}
+      {{ devture_systemd_docker_base_container_networks_driver_options_string }}
+      {{ radicle_explorer_container_network }}
+  register: network_creation_result
+  changed_when: network_creation_result.rc == 0
+  failed_when: network_creation_result.rc != 0 and 'already exists' not in network_creation_result.stderr
+
+- name: Ensure Radicle Explorer systemd service is present
+  ansible.builtin.template:
+    src: "{{ role_path }}/templates/systemd/radicle-explorer.service.j2"
+    dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ radicle_explorer_identifier }}.service"
+    mode: "0644"

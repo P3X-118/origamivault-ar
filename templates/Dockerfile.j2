@@ -1,0 +1,24 @@
+{#
+SPDX-FileCopyrightText: 2025 Suguru Hirahara
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+#}
+
+FROM node:25 AS build
+
+WORKDIR /app
+
+# Copy the application source code
+COPY . .
+
+RUN npm install
+
+# Build the application
+RUN npm run build
+
+# Use a lighter base image for the production environment
+FROM joseluisq/static-web-server:latest
+
+COPY --from=build /app/build /build
+
+EXPOSE "{{ radicle_explorer_container_http_port }}"
