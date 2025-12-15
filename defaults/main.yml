@@ -173,7 +173,7 @@ origamivault_systemd_wanted_services_list_custom: []
 
 origamivault_environment_variables_server_log_level: error
 
-origamivault_environment_variables_server_root: /build
+origamivault_environment_variables_server_root: /public
 
 # Additional environment variables.
 origamivault_environment_variables_additional_variables: ""
