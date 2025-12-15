@@ -80,6 +80,10 @@ origamivault_container_labels_traefik_entrypoints: web-secure
 origamivault_container_labels_traefik_tls: "{{ origamivault_container_labels_traefik_entrypoints != 'web' }}"
 origamivault_container_labels_traefik_tls_certResolver: default  # noqa var-naming
 
+origamivault_container_labels_middleware_basic_auth_enabled: false
+# See: https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/basicauth/
+origamivault_container_labels_middleware_basic_auth_users: ""
+
 # Controls which additional headers to attach to all HTTP requests.
 # To add your own custom request headers, use `origamivault_container_labels_traefik_additional_request_headers_custom`
 origamivault_container_labels_traefik_additional_request_headers: "{{ origamivault_container_labels_traefik_additional_request_headers_auto | combine(origamivault_container_labels_traefik_additional_request_headers_custom) }}"
