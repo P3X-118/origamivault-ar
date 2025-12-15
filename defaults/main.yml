@@ -7,14 +7,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-# Project source code URL: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5
+# Project source code URL: https://github.com/origamivault/origamivault
 
 origamivault_enabled: true
 
 origamivault_identifier: origamivault
 origamivault_base_path: "/{{ origamivault_identifier }}"
 
-origamivault_version: 97dac7e28f62cfd29e2a79d2f8a3175cc4562369
+origamivault_version: 1bd709cad8b6b8f26bacec87a2fe6c1ec9fc9f4f
 
 origamivault_uid: ""
 origamivault_gid: ""
@@ -33,8 +33,8 @@ origamivault_path_prefix: /
 
 # NOTE: the Docker image is not provided by the developers
 origamivault_container_image_self_build: true
-origamivault_container_image_self_build_name: "radicle/origamivault:{{ origamivault_container_image_self_build_repo_version }}"
-origamivault_container_image_self_build_repo: "https://seed.radicle.xyz/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git"
+origamivault_container_image_self_build_name: "origamivault/origamivault:{{ origamivault_container_image_self_build_repo_version }}"
+origamivault_container_image_self_build_repo: "https://github.com/origamivault/origamivault.git"
 origamivault_container_image_self_build_repo_version: "{{ origamivault_version if origamivault_version != 'latest' else 'master' }}"
 origamivault_container_image_self_build_src_files_path: "{{ origamivault_base_path }}/docker-src"
 
