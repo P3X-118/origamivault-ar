@@ -58,10 +58,6 @@ After adjusting the hostname, make sure to adjust your DNS records to point the 
 
 **Note**: hosting OrigamiVault under a subpath (by configuring the `origamivault_path_prefix` variable) does not seem to be possible due to OrigamiVault's technical limitations.
 
-### Replacing static resources (optional)
-
-It is possible to replace static resources served from the [`public/`](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/public/) directory by adding yours to the `templates/public` directory. For example, running the installation command after adding `images/default-seed-header.png` inside the directory will have [this default header image](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/public/images/default-seed-header.png) replaced with your own header image.
-
 ### Extending the configuration
 
 There are some additional things you may wish to configure about the component.
@@ -69,8 +65,6 @@ There are some additional things you may wish to configure about the component.
 Take a look at:
 
 - [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file.
-
-See [`default.json`](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/config/default.json) for a complete list of the server's config options.
 
 ## Installing
 
@@ -85,10 +79,6 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 ## Usage
 
 After running the command for installation, OrigamiVault becomes available at the specified hostname like `https://example.com`.
-
-To browse a repository on the seed node available at `seed.example.com`, open the URL `https://example.com/nodes/seed.example.com`.
-
-For example, the OrigamiVault's repository (`rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5`) seeded from `seed.radicle.xyz` can be browsed on your OrigamiVault at `https://example.com` from the URL `https://example.com/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5`.
 
 ## Troubleshooting
 

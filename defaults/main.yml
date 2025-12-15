@@ -171,57 +171,6 @@ origamivault_systemd_wanted_services_list_default: []
 origamivault_systemd_wanted_services_list_auto: []
 origamivault_systemd_wanted_services_list_custom: []
 
-origamivault_config_nodes_fallbackpublicexplorer: https://app.radicle.xyz/nodes/$host/$rid$path
-origamivault_config_nodes_requiredapiversion: ~0.18.0
-origamivault_config_nodes_defaulthttpdport: 443
-
-origamivault_config_source_commitsperpage: 30
-
-origamivault_config_supportwebsite: https://radicle.zulipchat.com
-
-origamivault_config_deploymentid: null
-
-origamivault_config_preferredseeds: [
-  {
-    "hostname": "rosa.radicle.xyz",
-    "port": 443,
-    "scheme": "https"
-  },
-  {
-    "hostname": "seed.radicle.xyz",
-    "port": 443,
-    "scheme": "https"
-  },
-  {
-    "hostname": "iris.radicle.xyz",
-    "port": 443,
-    "scheme": "https"
-  }
-]
-
-# Default OrigamiVault configuration template which covers the generic use case.
-# You can customize it by controlling the various variables inside it.
-#
-# For a more advanced customization, you can extend the default (see `origamivault_configuration_extension_json`)
-# or completely replace this variable with your own template.
-origamivault_configuration_default: "{{ lookup('template', 'templates/local.json.j2', convert_data=False) | from_json }}"
-
-# Your custom JSON configuration for OrigamiVault goes here.
-# This configuration extends the default starting configuration (`origamivault_configuration_json`).
-#
-# You can override individual variables from the default configuration, or introduce new ones.
-#
-# If you need something more special, you can take full control by
-# completely redefining `origamivault_configuration_json`.
-#
-origamivault_configuration_extension_json: '{}'
-
-origamivault_configuration_extension: "{{ origamivault_configuration_extension_json | from_json if origamivault_configuration_extension_json | from_json is mapping else {} }}"
-
-# Holds the final OrigamiVault configuration (a combination of the default and its extension).
-# You most likely don't need to touch this variable. Instead, see `origamivault_configuration_json`.
-origamivault_configuration: "{{ origamivault_configuration_default | combine(origamivault_configuration_extension, recursive=True) }}"
-
 origamivault_environment_variables_server_log_level: error
 
 origamivault_environment_variables_server_root: /build
