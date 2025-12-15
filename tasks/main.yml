@@ -4,24 +4,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Perform Radicle Explorer installation tasks
-  when: radicle_explorer_enabled | bool
+- name: Perform OrigamiVault installation tasks
+  when: origamivault_enabled | bool
   tags:
     - setup-all
-    - setup-radicle-explorer
+    - setup-origamivault
     - install-all
-    - install-radicle-explorer
+    - install-origamivault
   block:
-    - name: Validate Radicle Explorer configuration
+    - name: Validate OrigamiVault configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
-    - name: Install Radicle Explorer
+    - name: Install OrigamiVault
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
-- name: Perform Radicle Explorer uninstallation tasks
-  when: not radicle_explorer_enabled | bool
+- name: Perform OrigamiVault uninstallation tasks
+  when: not origamivault_enabled | bool
   tags:
     - setup-all
-    - setup-radicle-explorer
+    - setup-origamivault
   block:
-    - name: Uninstall Radicle Explorer
+    - name: Uninstall OrigamiVault
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"

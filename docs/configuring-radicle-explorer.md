@@ -16,47 +16,47 @@ SPDX-FileCopyrightText: 2024 - 2025 Suguru Hirahara
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# Setting up Radicle Explorer
+# Setting up OrigamiVault
 
-This is an [Ansible](https://www.ansible.com/) role which installs [Radicle Explorer](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [OrigamiVault](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-Radicle Explorer allows you to interact with [Radicle](https://radicle.xyz/), a peer-to-peer code collaboration and publishing stack, directly from your web browser. The role is configured to use [`serve`](https://www.npmjs.com/package/serve) to serve it as a single page application, as the package is simple and stable, and does not require any additional privileges either.
+OrigamiVault allows you to interact with [OrigamiVault](https://radicle.xyz/), a peer-to-peer code collaboration and publishing stack, directly from your web browser. The role is configured to use [`serve`](https://www.npmjs.com/package/serve) to serve it as a single page application, as the package is simple and stable, and does not require any additional privileges either.
 
-See the project's [documentation](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/README.md) to learn what Radicle Explorer does and why it might be useful to you.
+See the project's [documentation](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/README.md) to learn what OrigamiVault does and why it might be useful to you.
 
 ## Adjusting the playbook configuration
 
-To enable Radicle Explorer with this role, add the following configuration to your `vars.yml` file.
+To enable OrigamiVault with this role, add the following configuration to your `vars.yml` file.
 
 **Note**: the path should be something like `inventory/host_vars/mash.example.com/vars.yml` if you use the [MASH Ansible playbook](https://github.com/mother-of-all-self-hosting/mash-playbook).
 
 ```yaml
 ########################################################################
 #                                                                      #
-# radicle_explorer                                                     #
+# origamivault                                                         #
 #                                                                      #
 ########################################################################
 
-radicle_explorer_enabled: true
+origamivault_enabled: true
 
 ########################################################################
 #                                                                      #
-# /radicle_explorer                                                    #
+# /origamivault                                                        #
 #                                                                      #
 ########################################################################
 ```
 
 ### Set the hostname
 
-To enable Radicle Explorer you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
+To enable OrigamiVault you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
 
 ```yaml
-radicle_explorer_hostname: "example.com"
+origamivault_hostname: "example.com"
 ```
 
 After adjusting the hostname, make sure to adjust your DNS records to point the domain to your server.
 
-**Note**: hosting Radicle Explorer under a subpath (by configuring the `radicle_explorer_path_prefix` variable) does not seem to be possible due to Radicle Explorer's technical limitations.
+**Note**: hosting OrigamiVault under a subpath (by configuring the `origamivault_path_prefix` variable) does not seem to be possible due to OrigamiVault's technical limitations.
 
 ### Replacing static resources (optional)
 
@@ -84,14 +84,14 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 
 ## Usage
 
-After running the command for installation, Radicle Explorer becomes available at the specified hostname like `https://example.com`.
+After running the command for installation, OrigamiVault becomes available at the specified hostname like `https://example.com`.
 
 To browse a repository on the seed node available at `seed.example.com`, open the URL `https://example.com/nodes/seed.example.com`.
 
-For example, the Radicle Explorer's repository (`rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5`) seeded from `seed.radicle.xyz` can be browsed on your Radicle Explorer at `https://example.com` from the URL `https://example.com/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5`.
+For example, the OrigamiVault's repository (`rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5`) seeded from `seed.radicle.xyz` can be browsed on your OrigamiVault at `https://example.com` from the URL `https://example.com/nodes/seed.radicle.xyz/rad%3Az4V1sjrXqjvFdnCUbxPFqd5p4DtH5`.
 
 ## Troubleshooting
 
 ### Check the service's logs
 
-You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu radicle-explorer` (or how you/your playbook named the service, e.g. `mash-radicle-explorer`).
+You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu origamivault` (or how you/your playbook named the service, e.g. `mash-origamivault`).

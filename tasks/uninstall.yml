@@ -4,42 +4,42 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Check existence of Radicle Explorer systemd service
+- name: Check existence of OrigamiVault systemd service
   ansible.builtin.stat:
-    path: "{{ devture_systemd_docker_base_systemd_path }}/{{ radicle_explorer_identifier }}.service"
-  register: radicle_explorer_service_stat
+    path: "{{ devture_systemd_docker_base_systemd_path }}/{{ origamivault_identifier }}.service"
+  register: origamivault_service_stat
 
-- name: Uninstall Radicle Explorer systemd services and files
-  when: radicle_explorer_service_stat.stat.exists | bool
+- name: Uninstall OrigamiVault systemd services and files
+  when: origamivault_service_stat.stat.exists | bool
   block:
-    - name: Ensure Radicle Explorer systemd service is stopped
+    - name: Ensure OrigamiVault systemd service is stopped
       ansible.builtin.service:
-        name: "{{ radicle_explorer_identifier }}"
+        name: "{{ origamivault_identifier }}"
         state: stopped
         enabled: false
         daemon_reload: true
 
-    - name: Ensure Radicle Explorer systemd service does not exist
+    - name: Ensure OrigamiVault systemd service does not exist
       ansible.builtin.file:
-        path: "{{ devture_systemd_docker_base_systemd_path }}/{{ radicle_explorer_identifier }}.service"
+        path: "{{ devture_systemd_docker_base_systemd_path }}/{{ origamivault_identifier }}.service"
         state: absent
 
-    - name: Ensure Radicle Explorer container network does not exist via community.docker.docker_network
+    - name: Ensure OrigamiVault container network does not exist via community.docker.docker_network
       when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
       community.docker.docker_network:
-        name: "{{ radicle_explorer_container_network }}"
+        name: "{{ origamivault_container_network }}"
         state: absent
 
-    - name: Ensure Radicle Explorer container network does not exist via ansible.builtin.command
+    - name: Ensure OrigamiVault container network does not exist via ansible.builtin.command
       when: devture_systemd_docker_base_container_network_creation_method == 'command'
       ansible.builtin.command:
         cmd: >-
           {{ devture_systemd_docker_base_host_command_docker }} network rm
-          {{ radicle_explorer_container_network }}
+          {{ origamivault_container_network }}
       register: network_deletion_result
-      changed_when: radicle_explorer_container_network in network_deletion_result.stdout
+      changed_when: origamivault_container_network in network_deletion_result.stdout
 
-    - name: Ensure Radicle Explorer path does not exist
+    - name: Ensure OrigamiVault path does not exist
       ansible.builtin.file:
-        path: "{{ radicle_explorer_base_path }}"
+        path: "{{ origamivault_base_path }}"
         state: absent

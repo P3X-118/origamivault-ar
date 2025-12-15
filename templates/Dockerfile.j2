@@ -21,4 +21,4 @@ FROM joseluisq/static-web-server:latest
 
 COPY --from=build /app/build /build
 
-EXPOSE "{{ radicle_explorer_container_http_port }}"
+EXPOSE "{{ origamivault_container_http_port }}"

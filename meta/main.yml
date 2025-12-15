@@ -2,9 +2,9 @@
 galaxy_info:
   author: Suguru Hirahara
   company: progressiv
-  role_name: radicle_explorer
+  role_name: origamivault
   namespace: progressiv
-  description: Radicle Explorer
+  description: OrigamiVault
   platforms:
     - name: Debian
       versions:
