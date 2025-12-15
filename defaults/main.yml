@@ -26,9 +26,6 @@ origamivault_hostname: ""
 
 # The path at which OrigamiVault is exposed.
 # This value must either be `/` or not end with a slash (e.g. `/origamivault`).
-#
-# Hosting OrigamiVault under a subpath does not seem to be possible due to OrigamiVault's
-# technical limitations.
 origamivault_path_prefix: /
 
 # NOTE: the Docker image is not provided by the developers

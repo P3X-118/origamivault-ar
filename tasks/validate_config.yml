@@ -28,13 +28,6 @@
         - origamivault_container_labels_traefik_hostname
         - origamivault_container_labels_traefik_path_prefix
 
-    - name: Fail if origamivault_container_labels_traefik_path_prefix is different than /
-      ansible.builtin.fail:
-        msg: >-
-          origamivault_container_labels_traefik_path_prefix (`{{ origamivault_container_labels_traefik_path_prefix }}`) must be `/`.
-          OrigamiVault does not support hosting under a subpath yet.
-      when: "origamivault_container_labels_traefik_path_prefix != '/'"
-
     # We ensure it doesn't end with a slash, because we handle both (slash and no-slash).
     # Knowing that `origamivault_container_labels_traefik_path_prefix` does not end with a slash
     # ensures we know how to set these routes up without having to do "does it end with a slash" checks elsewhere.
