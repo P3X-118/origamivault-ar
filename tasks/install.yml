@@ -45,31 +45,12 @@
     - Dockerfile
   register: origamivault_installation_dockerfile_results
 
-- name: Ensure OrigamiVault static resources in public/ installed
-  ansible.builtin.copy:
-    src: "{{ role_path }}/templates/public"
-    dest: "{{ origamivault_container_image_self_build_src_files_path }}"
-    mode: "0644"
-    owner: root
-    group: root
-    force: true
-  register: origamivault_installation_public_results
-
-- name: Ensure OrigamiVault configuration file installed
-  ansible.builtin.copy:
-    content: "{{ origamivault_configuration | to_nice_json }}"
-    dest: "{{ origamivault_container_image_self_build_src_files_path }}/config/local.json"
-    mode: "0640"
-    owner: "{{ origamivault_uid }}"
-    group: "{{ origamivault_gid }}"
-  register: origamivault_installation_config_results
-
 - name: Ensure OrigamiVault container image is built
   community.docker.docker_image:
     name: "{{ origamivault_container_image_self_build_name }}"
     source: build
-    force_source: "{{ (origamivault_git_pull_results.changed or origamivault_installation_dockerfile_results.changed or origamivault_installation_public_results.changed or origamivault_installation_config_results.changed) if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
-    force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else (origamivault_git_pull_results.changed or origamivault_installation_dockerfile_results.changed or origamivault_installation_public_results or origamivault_installation_config_results.changed) }}"
+    force_source: "{{ (origamivault_git_pull_results.changed or origamivault_installation_dockerfile_results.changed ) if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
+    force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else (origamivault_git_pull_results.changed or origamivault_installation_dockerfile_results.changed ) }}"
     build:
       dockerfile: Dockerfile
       path: "{{ origamivault_container_image_self_build_src_files_path }}"
