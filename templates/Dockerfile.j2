@@ -7,6 +7,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 FROM joseluisq/static-web-server:latest
 
 # Copy the application source code
-COPY . {{ origamivault_environment_variables_server_root }}
+COPY . {{ origamivault_environment_variables_server_root }}{% if origamivault_path_prefix != '/' %}{{ origamivault_path_prefix }}{% endif %}
 
 EXPOSE "{{ origamivault_container_http_port }}"
