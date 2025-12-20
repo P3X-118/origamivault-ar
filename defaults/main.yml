@@ -172,6 +172,9 @@ origamivault_systemd_wanted_services_list_default: []
 origamivault_systemd_wanted_services_list_auto: []
 origamivault_systemd_wanted_services_list_custom: []
 
+# Specify the timezone
+origamivault_environment_variables_tz: UTC
+
 origamivault_environment_variables_server_log_level: error
 
 origamivault_environment_variables_server_root: /public
