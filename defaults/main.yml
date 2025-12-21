@@ -24,7 +24,7 @@ origamivault_scheme: https
 # The hostname at which OrigamiVault is served.
 origamivault_hostname: ""
 
-# The path at which OrigamiVault is exposed.
+# The path at which OrigamiVault is served.
 # This value must either be `/` or not end with a slash (e.g. `/origamivault`).
 origamivault_path_prefix: /
 
