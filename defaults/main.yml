@@ -29,7 +29,6 @@ origamivault_hostname: ""
 origamivault_path_prefix: /
 
 # NOTE: the Docker image is not provided by the developers
-origamivault_container_image_self_build: true
 origamivault_container_image_self_build_name: "origamivault/origamivault:{{ origamivault_container_image_self_build_repo_version }}"
 origamivault_container_image_self_build_repo: "https://github.com/origamivault/origamivault.git"
 origamivault_container_image_self_build_repo_version: "{{ origamivault_version if origamivault_version != 'latest' else 'master' }}"
