@@ -20,7 +20,10 @@ traefik.http.middlewares.{{ origamivault_identifier }}-basic-auth.basicauth.user
 {% endif %}
 
 {% if origamivault_container_labels_traefik_path_prefix != '/' %}
-traefik.http.middlewares.{{ origamivault_identifier }}-slashless-redirect.redirectregex.regex=^({{ origamivault_container_labels_traefik_path_prefix | quote }})$
+{#
+    redirectregex.regex without a leading caret (^) is intentional for automatic redirection from index.html to encrypt.html
+#}
+traefik.http.middlewares.{{ origamivault_identifier }}-slashless-redirect.redirectregex.regex=({{ origamivault_container_labels_traefik_path_prefix | quote }})$
 traefik.http.middlewares.{{ origamivault_identifier }}-slashless-redirect.redirectregex.replacement=${1}/
 {% set middlewares = middlewares + [origamivault_identifier + '-slashless-redirect'] %}
 {% endif %}
