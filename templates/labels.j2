@@ -64,4 +64,6 @@ traefik.http.routers.{{ origamivault_identifier }}.tls.certResolver={{ origamiva
 traefik.http.services.{{ origamivault_identifier }}.loadbalancer.server.port={{ origamivault_container_http_port }}
 {% endif %}
 
-{{ origamivault_container_labels_additional_labels }}
+{% for arg in origamivault_container_labels_additional_labels %}
+{{ arg }}
+{% endfor %}
