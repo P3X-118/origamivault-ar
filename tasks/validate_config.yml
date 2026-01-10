@@ -16,6 +16,12 @@
     - origamivault_path_prefix
     - origamivault_container_network
 
+- name: Fail if logging level of Static Web Server for OrigamiVault is invalid
+  ansible.builtin.fail:
+    msg: >-
+      origamivault_environment_variables_server_log_level must be 'debug', 'error', 'info', 'trace', or 'warn'
+  when: "origamivault_environment_variables_server_log_level not in ['debug', 'error', 'info', 'trace', 'warn']"
+
 - name: Run if Traefik is enabled
   when: origamivault_container_labels_traefik_enabled | bool
   block:

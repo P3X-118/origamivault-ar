@@ -181,7 +181,7 @@ origamivault_environment_variables_tz: UTC
 
 # Specify a logging level
 # Valid values: debug, error, info, trace, warn
-origamivault_environment_variables_server_log_level: error
+origamivault_environment_variables_server_log_level: info
 
 origamivault_environment_variables_server_root: /public
 
