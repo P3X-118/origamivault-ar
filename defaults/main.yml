@@ -64,7 +64,7 @@ origamivault_container_additional_volumes_custom: []
 # origamivault_container_labels_traefik_enabled controls whether labels to assist a Traefik reverse-proxy will be attached to the container.
 # See `../templates/labels.j2` for details.
 #
-# To inject your own other container labels, see `origamivault_container_labels_additional_labels`.
+# To inject your own other container labels, see `origamivault_container_labels_additional_labels_custom`.
 origamivault_container_labels_traefik_enabled: true
 origamivault_container_labels_traefik_docker_network: "{{ origamivault_container_network }}"
 origamivault_container_labels_traefik_hostname: "{{ origamivault_hostname }}"
