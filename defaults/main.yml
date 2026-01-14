@@ -19,6 +19,7 @@ origamivault_version: 1bd709cad8b6b8f26bacec87a2fe6c1ec9fc9f4f
 origamivault_uid: ""
 origamivault_gid: ""
 
+# The scheme used for serving OrigamiVault.
 origamivault_scheme: https
 
 # The hostname at which OrigamiVault is served.
