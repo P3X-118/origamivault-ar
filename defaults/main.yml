@@ -14,7 +14,7 @@ origamivault_enabled: true
 origamivault_identifier: origamivault
 origamivault_base_path: "/{{ origamivault_identifier }}"
 
-origamivault_version: 1bd709cad8b6b8f26bacec87a2fe6c1ec9fc9f4f
+origamivault_version: d616f5c9ebc6ad04937209aeff3d3a12d34224ff
 
 origamivault_uid: ""
 origamivault_gid: ""
