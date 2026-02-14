@@ -24,6 +24,7 @@
   with_items:
     - env
     - labels
+  register: origamivault_support_files_result
 
 - name: Ensure OrigamiVault repository is present on self-build
   ansible.builtin.git:
@@ -56,6 +57,7 @@
       path: "{{ origamivault_container_image_self_build_src_files_path }}"
       pull: true
       args:
+  register: origamivault_container_image_build_result
 
 - name: Ensure OrigamiVault container network is created via community.docker.docker_network
   when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
@@ -83,3 +85,13 @@
     src: "{{ role_path }}/templates/systemd/origamivault.service.j2"
     dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ origamivault_identifier }}.service"
     mode: "0644"
+  register: origamivault_systemd_service_result
+
+- name: Determine whether OrigamiVault needs a restart
+  ansible.builtin.set_fact:
+    origamivault_restart_necessary: >-
+      {{
+        origamivault_support_files_result.changed | default(false)
+        or origamivault_systemd_service_result.changed | default(false)
+        or origamivault_container_image_build_result.changed | default(false)
+      }}
